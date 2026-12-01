@@ -1,15 +1,21 @@
-BUS VALENCIENNES - VERSION WEB
+BUS VALENCIENNES - version HTML
+================================
 
-Pour mettre en ligne : envoie tout le contenu de ce dossier sur ton hébergement (même dossier) :
-   index.html, gtfs.zip, jszip.min.js
-Les horaires sont dans gtfs.zip : ils sont chargés automatiquement, rien à choisir.
-Mise à jour annuelle : remplace gtfs.zip par le nouveau fichier de Transvilles (même nom "gtfs.zip").
+FICHIERS
+- bus-valenciennes-autonome.html : UN SEUL fichier, horaires inclus. Ouvre-le dans Safari/Chrome ou mets-le en ligne tel quel.
+- index.html + gtfs.zip + jszip.min.js : version « site web » (les 3 fichiers doivent rester dans le même dossier,
+  à servir depuis un hébergement ou un serveur local, par ex. : python3 -m http.server).
 
-bus-valenciennes-autonome.html : même page en un seul fichier (horaires intégrés), à ouvrir directement
-sur un ordinateur ou un téléphone, sans hébergement. (Garde jszip.min.js à côté.)
+NOUVEAUTÉ : CARTE EN DIRECT (bouton 🗺 en haut de l'écran)
+- Tous les bus et trams en circulation, positionnés d'après les horaires THÉORIQUES aux arrêts (pas de GPS),
+  le long du vrai tracé de chaque ligne (shapes.txt). Carte sombre, lignes aux couleurs du réseau.
+- Heure et vitesse réglables comme sur ScanParis : x1, x10, x60 et curseur de l'heure de la journée.
+- Filtres : Ma sélection (lignes choisies ou lignes de ton arrêt) / Tous / Bus / Trams / ligne par ligne.
+- Touche un bus : prochain arrêt, heure, et suivi du bus ; touche un arrêt (en zoomant) : ses prochains passages.
+- Glisser pour déplacer, pincer ou molette pour zoomer.
+- 2 mini-jeux (🎮) : trouver le bus doré, et course de bus (lequel arrive le premier à un arrêt ?).
 
-Remarques : le suivi Dynamic Island n'existe que dans l'app iPhone (dossier Xcode).
-Les horaires sont les horaires officiels prévus, pas le temps réel.
-
-Assistant vocal (bouton 🎙) : sur un navigateur compatible (Safari, Chrome) la page peut utiliser le micro ; sinon une fenêtre te propose d'écrire ta question.
-La version Xcode utilise la reconnaissance vocale native de l'iPhone.
+TOUT LE RESTE (déjà dans cette version)
+- Départ/arrivée : taper le nom ou dérouler la liste, arrêts les plus proches d'abord (localisation).
+- Arrêt de départ le plus proche choisi automatiquement. Choix des lignes proches. Fenêtre d'horaires 1 à 4 h.
+- Tout sur un seul écran, retournement des cartes, favoris, assistant vocal (bip, micro ouvert, réponse parlée).
