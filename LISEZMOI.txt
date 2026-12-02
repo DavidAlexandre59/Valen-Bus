@@ -2,18 +2,25 @@ BUS VALENCIENNES - version HTML
 ================================
 
 FICHIERS
-- bus-valenciennes-autonome.html : UN SEUL fichier, horaires inclus. Ouvre-le dans Safari/Chrome ou mets-le en ligne tel quel.
-- index.html + gtfs.zip + jszip.min.js : version « site web » (les 3 fichiers doivent rester dans le même dossier,
+- bus-valenciennes-autonome.html : UN SEUL fichier (horaires + moteur 3D inclus). Ouvre-le dans Safari/Chrome ou mets-le en ligne tel quel.
+- index.html + gtfs.zip + jszip.min.js + three.min.js : version « site web » (les 4 fichiers dans le même dossier,
   à servir depuis un hébergement ou un serveur local, par ex. : python3 -m http.server).
 
-NOUVEAUTÉ : CARTE EN DIRECT (bouton 🗺 en haut de l'écran)
-- Tous les bus et trams en circulation, positionnés d'après les horaires THÉORIQUES aux arrêts (pas de GPS),
-  le long du vrai tracé de chaque ligne (shapes.txt). Carte sombre, lignes aux couleurs du réseau.
+CARTE EN DIRECT EN 3D (bouton 🗺 en haut de l'écran)
+- Tous les bus et trams en circulation, vus en volume : bus complets (≈ 12 m) et trams articulés à 5 modules
+  qui suivent la courbe de la voie. Leur avant montre le sens de marche ; un badge indique la ligne.
+- Positions calculées d'après les horaires THÉORIQUES aux arrêts (pas de GPS), le long du vrai tracé des lignes.
+- Vue 3D inclinée ou vue de dessus (bouton 3D/2D), rotation (⟳ ou deux doigts), zoom (＋ － ou pincer), glisser pour déplacer.
 - Heure et vitesse réglables comme sur ScanParis : x1, x10, x60 et curseur de l'heure de la journée.
 - Filtres : Ma sélection (lignes choisies ou lignes de ton arrêt) / Tous / Bus / Trams / ligne par ligne.
-- Touche un bus : prochain arrêt, heure, et suivi du bus ; touche un arrêt (en zoomant) : ses prochains passages.
-- Glisser pour déplacer, pincer ou molette pour zoomer.
-- 2 mini-jeux (🎮) : trouver le bus doré, et course de bus (lequel arrive le premier à un arrêt ?).
+- Touche un bus : prochain arrêt, heure, bouton « Suivre » (caméra qui accompagne le bus). Touche un arrêt : ses prochains passages.
+- 2 mini-jeux (🎮) : trouver le bus doré, et course de bus.
+- Mise en page : barre du haut, filtres, carte, puis panneau d'information en dessous : rien ne se superpose.
+- Si le téléphone ne gère pas la 3D (WebGL), la carte repasse automatiquement en vue 2D.
+
+COULEURS DES VÉHICULES
+- Bus : livrée rouge Transvilles (repeinte en rouge depuis 2016). Tram : Alstom Citadis 302 (30 rames, 5 modules, 33 m),
+  caisse claire avec bandeau et nez rouges. Les teintes exactes sont dans le code, constante LIVERY (facile à ajuster).
 
 TOUT LE RESTE (déjà dans cette version)
 - Départ/arrivée : taper le nom ou dérouler la liste, arrêts les plus proches d'abord (localisation).
