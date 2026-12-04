@@ -1,28 +1,30 @@
-BUS VALENCIENNES - version HTML
-================================
+BUS VALENCIENNES - version HTML (carte 3D en direct)
+=====================================================
 
 FICHIERS
-- bus-valenciennes-autonome.html : UN SEUL fichier (horaires + moteur 3D inclus). Ouvre-le dans Safari/Chrome ou mets-le en ligne.
-- index.html + gtfs.zip + jszip.min.js + three.min.js : version « site web » (les 4 fichiers dans le même dossier,
+- bus-valenciennes-autonome.html : UN SEUL fichier (horaires + moteur 3D inclus). Ouvre-le dans Safari/Chrome.
+- index.html + gtfs.zip + jszip.min.js + three.min.js : version « site web » (4 fichiers dans le même dossier,
   à servir depuis un hébergement ou un serveur local, par ex. : python3 -m http.server).
 
-CARTE EN DIRECT EN 3D (bouton 🗺 en haut de l'écran)
-- Bus (≈ 12 m) et trams articulés à 5 modules en volume, aux couleurs Transvilles (bus rouges), qui suivent la voie.
-- ÉCHELLE RÉELLE de près : un bus fait 12 m quand on est à moins de 80 m ; de loin il est agrandi pour rester visible.
-- AFFICHEURS LED en 3D : avant (n° de ligne + destination), arrière (n° de ligne) et côté. Touche un bus > « 👀 Avant » / « Arrière »
-  pour passer tout près (jusqu'à 8 m).
-- VUE CONDUCTEUR : touche un bus > « 👁 Conducteur » : tu es dans la cabine (tableau de bord, volant, montants), regard dans le sens
-  de marche, avec prochain arrêt et vitesse. Fond sombre : bâtiments stylisés le long de la route (pas de vrais bâtiments).
-- VILLES : noms des communes affichés d'origine (bouton 🏙 pour les masquer / les remettre).
-- FOND SATELLITE (🛰) : Satellite (Esri) > Plan (OpenStreetMap) > fond sombre. Les images sont posées au même endroit que les
-  lignes et les véhicules (même repère géographique). Nécessite internet ; la page en ligne (artifact) bloque les images externes :
-  le fond repasse alors tout seul en sombre. Utilise le fichier du zip pour le satellite.
-  (Google Earth n'est pas intégrable sans clé API Google : voir note dans le message.)
-- Déplacer : un doigt ; zoom : pincer ou ＋ －; tourner : deux doigts ou ⟳ ; 3D/2D : bouton 3D.
-- Quand un bus est suivi : un doigt = tourner autour du bus.
-- Heure et vitesse x1 / x10 / x60, curseur de l'heure, filtres (Ma sélection / Tous / Bus / Trams / ligne par ligne),
-  prochains passages à un arrêt, 2 mini-jeux (🎮).
-- Mise en page : barre du haut, filtres, carte, puis panneau d'information en dessous : rien ne se superpose.
-- Sans WebGL, la carte repasse en vue 2D.
+CORRECTIONS DE CETTE VERSION
+1. HEURE EXACTE AU POTEAU : chaque bus / tram est au poteau à l'heure de l'horaire. Test sur les horaires réels : écart
+   véhicule-poteau de 6 m en médiane, 12 m au maximum, aucun écart > 25 m (avant : jusqu'à 500 m).
+   Cause trouvée : dans les horaires Transvilles, plusieurs arrêts consécutifs ont exactement la même minute. Ils sont
+   maintenant répartis dans cette minute selon la distance (la minute affichée reste la même).
+   Le bus s'arrête avec sa PORTE AVANT au niveau du poteau ; la rame de tram est centrée sur le poteau.
+2. DOUBLE VOIE : vraie chaussée à deux voies (8,6 m), bords blancs, ligne centrale jaune pointillée ; chaque sens roule sur
+   sa voie de droite (séparation 3,9 m entre les deux sens).
+3. PLUS DE BUS DANS UN AUTRE BUS : si deux bus se retrouvent au même endroit (même poteau, même sens), l'un se range sur
+   une 2e voie (encoche) : leurs horaires ne sont pas modifiés.
+4. LIGNES DE COULEUR AU SOL : elles flottaient jusqu'à 2,4 m (hauteur des vitres) ; elles sont maintenant à 6 cm, sur la
+   voie de droite de chaque ligne.
+5. BÂTIMENTS 3D RÉELS (bouton 🏢) : emprise, hauteur, nombre d'étages et couleurs issus d'OpenStreetMap, extrudés en 3D
+   (nécessite internet ; la page en ligne bloque le réseau, utilise le fichier du zip). Ce n'est PAS de la photogrammétrie
+   Google Earth (voir note dans le message).
+6. RENDU PLUS RÉALISTE : matériaux brillants avec reflets du ciel, vitres miroir, jantes, portes, rétroviseurs, ombres au sol,
+   poteaux d'arrêt en 3D.
 
-COULEURS DES VÉHICULES : constante LIVERY dans le code (bus rouge Transvilles ; tram Alstom Citadis 302 caisse claire, bandeau rouge).
+CARTE 3D (bouton 🗺)
+- Bus (12 m) et trams articulés (5 modules) aux couleurs Transvilles, échelle réelle de près, afficheurs LED avant/arrière/côté,
+  vue conducteur (👁), villes (🏙), fond satellite/plan (🛰), bâtiments (🏢), suivi, rotation, 2D/3D, x1/x10/x60, curseur d'heure,
+  filtres, prochains passages, mini-jeux.
